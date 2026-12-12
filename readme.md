@@ -19,6 +19,7 @@ re-sync from the Quantumult X repo.
 | `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
 | `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA — must leave from a US IP or Microsoft revokes the session |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
+| `rules/douyin.conf` | `China` | Douyin API + video CDN (amemv.com, douyinvod.com) — Douyin modifies IP, so these follow the China group |
 
 Telegram, WhatsApp, TikTok, Netflix, Disney+ and X are intentionally
 **not** listed anywhere: they fall through to the profile's last rule,
@@ -41,7 +42,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
   subdomain should move (e.g. `v.qq.com`, `music.163.com`,
   `gemini.google.com` — never pull all of `qq.com` / `google.com` in).
 - A domain suffix may live in **only one** list. First match wins in Surge,
-  and the profile order is: my-direct, reject, ai, us, china.
+  and the profile order is: my-direct, reject, ai, us, china, douyin.
 
 ## Setup
 
