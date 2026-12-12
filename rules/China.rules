@@ -1,0 +1,61 @@
+# China.rules -> RULE-SET policy: China (回国 group)
+# Mainland-China services that are geo-blocked or degraded outside China.
+# Services that work fine abroad (WeChat, Alipay, Taobao, JD, Meituan...)
+# are intentionally NOT here: they fall through to Final/direct.
+# One rule per line: TYPE, value   (no policy here, the profile sets it)
+
+# --- Bilibili ---
+DOMAIN-SUFFIX, bilibili.com
+DOMAIN-SUFFIX, biliapi.com
+DOMAIN-SUFFIX, biliapi.net
+DOMAIN-SUFFIX, bilivideo.com
+DOMAIN-SUFFIX, hdslb.com
+DOMAIN-SUFFIX, acg.tv
+
+# --- iQiyi ---
+DOMAIN-SUFFIX, iqiyi.com
+DOMAIN-SUFFIX, iqiyipic.com
+DOMAIN-SUFFIX, qiyi.com
+DOMAIN-SUFFIX, pps.tv
+
+# --- Youku ---
+DOMAIN-SUFFIX, youku.com
+DOMAIN-SUFFIX, tudou.com
+DOMAIN-SUFFIX, ykimg.com
+
+# --- Tencent Video / Music (narrow: do not pull all of qq.com in) ---
+DOMAIN, v.qq.com
+DOMAIN-SUFFIX, video.qq.com
+DOMAIN, y.qq.com
+DOMAIN-SUFFIX, gtimg.com
+DOMAIN-SUFFIX, qpic.cn
+
+# --- NetEase Cloud Music (narrow: do not pull all of 163.com in) ---
+DOMAIN, music.163.com
+DOMAIN-SUFFIX, music.126.net
+
+# --- Other China music / audio ---
+DOMAIN-SUFFIX, kugou.com
+DOMAIN-SUFFIX, kuwo.cn
+DOMAIN-SUFFIX, ximalaya.com
+DOMAIN-SUFFIX, xmcdn.com
+
+# --- Mango TV / CCTV ---
+DOMAIN-SUFFIX, mgtv.com
+DOMAIN-SUFFIX, mango-tv.com
+DOMAIN-SUFFIX, hunantv.com
+DOMAIN-SUFFIX, cctv.com
+DOMAIN-SUFFIX, cntv.cn
+
+# --- China content communities ---
+DOMAIN-SUFFIX, weibo.com
+DOMAIN-SUFFIX, weibo.cn
+DOMAIN-SUFFIX, sinaimg.cn
+DOMAIN-SUFFIX, douban.com
+DOMAIN-SUFFIX, doubanio.com
+DOMAIN-SUFFIX, zhihu.com
+DOMAIN-SUFFIX, zhimg.com
+DOMAIN-SUFFIX, xiaohongshu.com
+DOMAIN-SUFFIX, xhscdn.com
+DOMAIN-SUFFIX, baidu.com
+DOMAIN-SUFFIX, bdstatic.com

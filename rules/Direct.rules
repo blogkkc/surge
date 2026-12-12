@@ -1,0 +1,53 @@
+# Direct.rules -> RULE-SET policy: DIRECT
+# Residence-country local services, system services that must not be proxied.
+# One rule per line: TYPE, value   (no policy here, the profile sets it)
+
+# --- Malaysia local ---
+DOMAIN-SUFFIX, gov.my
+DOMAIN-SUFFIX, edu.my
+DOMAIN-SUFFIX, maxis.com.my
+DOMAIN-SUFFIX, celcomdigi.com
+DOMAIN-SUFFIX, digi.com.my
+DOMAIN-SUFFIX, umobile.com
+DOMAIN-SUFFIX, yes.my
+DOMAIN-SUFFIX, tm.com.my
+DOMAIN-SUFFIX, maybank.com.my
+DOMAIN-SUFFIX, cimb.com.my
+DOMAIN-SUFFIX, publicbank.com.my
+DOMAIN-SUFFIX, rhbgroup.com
+DOMAIN-SUFFIX, hlb.com.my
+DOMAIN-SUFFIX, ambank.com.my
+DOMAIN-SUFFIX, touchngo.com.my
+DOMAIN-SUFFIX, grab.com
+DOMAIN-SUFFIX, shopee.com.my
+DOMAIN-SUFFIX, lazada.com.my
+DOMAIN-SUFFIX, mudah.my
+DOMAIN-SUFFIX, carousell.com.my
+DOMAIN-SUFFIX, airasia.com
+DOMAIN-SUFFIX, malaysiaairlines.com
+DOMAIN-SUFFIX, malaysiakini.com
+DOMAIN-SUFFIX, thestar.com.my
+DOMAIN-SUFFIX, nst.com.my
+DOMAIN-SUFFIX, sinchew.com.my
+
+# --- Apple (direct abroad) ---
+DOMAIN-SUFFIX, apple.com
+DOMAIN-SUFFIX, icloud.com
+DOMAIN-SUFFIX, icloud-content.com
+DOMAIN-SUFFIX, mzstatic.com
+DOMAIN-SUFFIX, aaplimg.com
+DOMAIN-SUFFIX, apple-mapkit.com
+
+# --- Microsoft (direct abroad) ---
+# No microsoft.com suffix here on purpose: it would swallow
+# copilot.microsoft.com before AI.rules can claim it. Plain
+# microsoft.com still ends up direct via the final rule.
+DOMAIN-SUFFIX, microsoftonline.com
+DOMAIN-SUFFIX, office.com
+DOMAIN-SUFFIX, office365.com
+DOMAIN-SUFFIX, live.com
+DOMAIN-SUFFIX, outlook.com
+DOMAIN-SUFFIX, windows.com
+DOMAIN-SUFFIX, windowsupdate.com
+DOMAIN-SUFFIX, azure.com
+DOMAIN-SUFFIX, sharepoint.com

@@ -1,0 +1,33 @@
+# Reject.rules -> RULE-SET policy: REJECT
+# Ad / tracking domains I maintain myself.
+# If a site or app breaks, comment the suspect line out first, then narrow it.
+# One rule per line: TYPE, value   (no policy here, the profile sets it)
+
+# --- Global ad / analytics networks ---
+DOMAIN-SUFFIX, doubleclick.net
+DOMAIN-SUFFIX, googlesyndication.com
+DOMAIN-SUFFIX, googleadservices.com
+DOMAIN-SUFFIX, google-analytics.com
+DOMAIN-SUFFIX, adnxs.com
+DOMAIN-SUFFIX, advertising.com
+DOMAIN-SUFFIX, taboola.com
+DOMAIN-SUFFIX, outbrain.com
+DOMAIN-SUFFIX, popads.net
+DOMAIN-SUFFIX, scorecardresearch.com
+DOMAIN-SUFFIX, quantserve.com
+DOMAIN-SUFFIX, criteo.com
+DOMAIN-SUFFIX, amazon-adsystem.com
+DOMAIN-SUFFIX, ads.yahoo.com
+
+# --- China ad / tracking ---
+DOMAIN-SUFFIX, tanx.com
+DOMAIN-SUFFIX, alimama.com
+DOMAIN-SUFFIX, umeng.com
+DOMAIN-SUFFIX, umengcloud.com
+DOMAIN-SUFFIX, cnzz.com
+DOMAIN, sdkconfig.ad.xiaomi.com
+DOMAIN, tracking.miui.com
+
+# --- App opening ads (common endpoints, narrow DOMAIN rules on purpose) ---
+DOMAIN, sdkapp.uve.weibo.com
+DOMAIN, ad.12306.cn

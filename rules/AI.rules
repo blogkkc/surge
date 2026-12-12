@@ -1,0 +1,39 @@
+# AI.rules -> RULE-SET policy: AI (US by default)
+# AI services that need a supported region.
+# One rule per line: TYPE, value   (no policy here, the profile sets it)
+
+# --- OpenAI / ChatGPT ---
+DOMAIN-SUFFIX, openai.com
+DOMAIN-SUFFIX, chatgpt.com
+DOMAIN-SUFFIX, oaistatic.com
+DOMAIN-SUFFIX, oaiusercontent.com
+
+# --- Anthropic / Claude ---
+DOMAIN-SUFFIX, anthropic.com
+DOMAIN-SUFFIX, claude.ai
+DOMAIN-SUFFIX, claude.com
+
+# --- Google AI (narrow DOMAIN rules: do not pull all of google.com in) ---
+DOMAIN, gemini.google.com
+DOMAIN, bard.google.com
+DOMAIN, aistudio.google.com
+DOMAIN, ai.google.dev
+DOMAIN, generativelanguage.googleapis.com
+
+# --- Microsoft Copilot (narrow) ---
+DOMAIN, copilot.microsoft.com
+
+# --- Others ---
+DOMAIN-SUFFIX, perplexity.ai
+DOMAIN-SUFFIX, x.ai
+DOMAIN-SUFFIX, grok.com
+DOMAIN-SUFFIX, mistral.ai
+DOMAIN-SUFFIX, cohere.com
+DOMAIN-SUFFIX, cohere.ai
+DOMAIN-SUFFIX, huggingface.co
+DOMAIN-SUFFIX, poe.com
+DOMAIN-SUFFIX, character.ai
+DOMAIN-SUFFIX, midjourney.com
+DOMAIN-SUFFIX, runwayml.com
+DOMAIN-SUFFIX, cursor.com
+DOMAIN-SUFFIX, cursor.sh
