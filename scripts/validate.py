@@ -4,7 +4,7 @@
 Checks:
   1. Line format: TYPE, value[, option] -- no policy inside a rule set.
   2. Exact duplicates across all lists.
-  3. Shadowing in profile order (my-direct -> reject -> ai -> china):
+  3. Shadowing in profile order (my-direct -> reject -> ai -> school -> china):
      a rule that an earlier DOMAIN-SUFFIX already covers can never match,
      so it is an error. A narrow DOMAIN placed *before* a broader suffix
      in a later list is fine -- that is the intentional exception pattern
@@ -22,7 +22,8 @@ import sys
 
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
     pathlib.Path(__file__).resolve().parent.parent
-PROFILE_ORDER = ["my-direct.conf", "reject.conf", "ai.conf", "china.conf"]
+PROFILE_ORDER = ["my-direct.conf", "reject.conf", "ai.conf", "school.conf",
+                 "china.conf"]
 RAW_PREFIX = "https://raw.githubusercontent.com/blogkkc/surge/main/rules/"
 TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6",
          "IP-SUFFIX", "IP-ASN", "GEOIP", "PROCESS-NAME", "USER-AGENT",
