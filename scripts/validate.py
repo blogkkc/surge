@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Surge .rules files: line format + cross-list duplicates.
+"""Validate Surge .conf rule-set files: line format + cross-list duplicates.
 
 Mirrors scripts/validate.py from the quantumult-x repo, adapted to Surge
 rule-set syntax (no policy component allowed inside a rule set file).
@@ -17,7 +17,7 @@ OPTIONS = {"no-resolve", "extended-matching"}
 seen = {}
 errors = []
 
-for path in sorted((ROOT / "rules").glob("*.rules")):
+for path in sorted((ROOT / "rules").glob("*.conf")):
     for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#") or line.startswith("//"):

@@ -11,10 +11,10 @@ same lists, same order, same narrow-vs-suffix choices — only the syntax is Sur
 
 | File | Policy in Surge | What goes in it |
 | --- | --- | --- |
-| `rules/Direct.rules` | `DIRECT` | Residence-country local services, Apple, Microsoft |
-| `rules/Reject.rules` | `REJECT` | Ad / tracking domains |
-| `rules/China.rules` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
-| `rules/AI.rules` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
+| `rules/my-direct.conf` | `DIRECT` | Residence-country local services, Apple, Microsoft |
+| `rules/reject.conf` | `REJECT` | Ad / tracking domains |
+| `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
+| `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
 
 Telegram, WhatsApp, TikTok, Netflix, Disney+ and X are intentionally
 **not** listed anywhere: they fall through to the profile's last rule,
@@ -24,7 +24,7 @@ YouTube and Spotify are intentionally **not** listed yet.
 
 ## Rule format
 
-One rule per line, no policy in the `.rules` files — the `RULE-SET` line in
+One rule per line, no policy in the `.conf` files — the `RULE-SET` line in
 `surge.conf` decides where a whole set goes:
 
 ```
@@ -37,7 +37,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
   subdomain should move (e.g. `v.qq.com`, `music.163.com`,
   `gemini.google.com` — never pull all of `qq.com` / `google.com` in).
 - A domain suffix may live in **only one** list. First match wins in Surge,
-  and the profile order is: Direct, Reject, AI, China.
+  and the profile order is: my-direct, reject, ai, china.
 
 ## Setup
 
@@ -53,7 +53,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
    The `#!MANAGED-CONFIG` header keeps the profile and all rule sets
    auto-updating (24h interval).
 
-Rule updates propagate automatically: edit a `.rules` file, commit, and
+Rule updates propagate automatically: edit a `.conf` file, commit, and
 Surge picks up the change within the update interval (or force-refresh from
 the app).
 

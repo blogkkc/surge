@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off converter: QX .list files -> Surge .rules files.
+"""One-off converter: QX .list files -> Surge .conf rule-set files.
 
 Pulls the four rule sets from the quantumult-x repo and rewrites them to
 Surge rule-set syntax:
@@ -15,18 +15,21 @@ import urllib.request
 BASE = "https://raw.githubusercontent.com/devkkchan/quantumult-x/main/rules"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "rules"
 
+# QX list name -> (Surge output filename, force-policy old wording, new wording)
 POLICY = {
-    "Direct": ("force-policy=direct", "RULE-SET policy: DIRECT"),
-    "Reject": ("force-policy=reject", "RULE-SET policy: REJECT"),
-    "AI": ("force-policy=AI", "RULE-SET policy: AI"),
-    "China": ("force-policy=China", "RULE-SET policy: China"),
+    "Direct": ("my-direct.conf", "force-policy=direct", "RULE-SET policy: DIRECT"),
+    "Reject": ("reject.conf", "force-policy=reject", "RULE-SET policy: REJECT"),
+    "AI": ("ai.conf", "force-policy=AI", "RULE-SET policy: AI"),
+    "China": ("china.conf", "force-policy=China", "RULE-SET policy: China"),
 }
 
-for name, (old, new) in POLICY.items():
+for name, (out_name, old, new) in POLICY.items():
     text = urllib.request.urlopen(f"{BASE}/{name}.list", timeout=30).read().decode("utf-8")
     text = text.replace(old, new)
     text = re.sub(r"\bHOST-SUFFIX\b", "DOMAIN-SUFFIX", text)
     text = re.sub(r"\bHOST\b", "DOMAIN", text)
-    text = text.replace(".list", ".rules")
-    (OUT / f"{name}.rules").write_text(text, encoding="utf-8")
-    print(f"rules/{name}.rules written")
+    # Header comment refers to the old .list name; point it at the new .conf name.
+    text = text.replace(f"{name}.list", out_name)
+    text = re.sub(r"\.list\b", ".conf", text)
+    (OUT / out_name).write_text(text, encoding="utf-8")
+    print(f"rules/{out_name} written")
