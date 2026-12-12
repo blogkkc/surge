@@ -49,7 +49,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
    Surge-format URL via `policy-path` (see the comments in `surge.conf`).
    **Never commit a real subscription URL or node credentials.**
 3. In Surge for iOS: Profiles → Add → via URL →
-   `https://raw.githubusercontent.com/devkkchan/surge/main/surge.conf`.
+   `https://raw.githubusercontent.com/blogkkc/surge/main/surge.conf`.
    The `#!MANAGED-CONFIG` header keeps the profile and all rule sets
    auto-updating (24h interval).
 
