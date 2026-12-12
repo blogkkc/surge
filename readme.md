@@ -3,9 +3,12 @@
 Self-maintained Surge for iOS remote rule sets for an overseas (inbound / 回国) setup.
 No third-party rule sets are used. Every domain here was added on purpose.
 
-This repo mirrors the rule design of [`quantumult-x`](https://github.com/devkkchan/quantumult-x):
-same lists, same order, same narrow-vs-suffix choices — only the syntax is Surge's
-(`HOST-SUFFIX` → `DOMAIN-SUFFIX`, `HOST` → `DOMAIN`).
+**This repo is the source of truth.** The lists were originally converted
+from [`quantumult-x`](https://github.com/devkkchan/quantumult-x) (same lists,
+same order, same narrow-vs-suffix choices; `HOST-SUFFIX` → `DOMAIN-SUFFIX`,
+`HOST` → `DOMAIN`), but since 2026-12-12 they are maintained here directly
+and the QX converter has been retired — edit `rules/*.conf`, do not
+re-sync from the Quantumult X repo.
 
 ## Files
 
@@ -41,9 +44,8 @@ IP-CIDR, 1.2.3.0/24, no-resolve
 
 ## Setup
 
-1. This repo is public; `surge.conf` already points at the raw URLs below.
-   `scripts/convert_from_qx.py` re-syncs the lists from the Quantumult X
-   repo when they change there.
+1. This repo is public; `surge.conf` already points at the raw URLs of
+   the rule sets in `rules/`.
 2. Add your proxy nodes: either paste node lines into `[Proxy]`, import
    share links in the app, or switch the `Nodes` group to your provider's
    Surge-format URL via `policy-path` (see the comments in `surge.conf`).
@@ -63,7 +65,9 @@ the app).
   right list, commit. Git history is the changelog and the rollback.
 - Site broke after a Reject change? Comment the line out with `#` first.
 - `scripts/validate.py` (also run by GitHub Actions on every push)
-  checks line format and cross-list duplicates:
+  checks line format, cross-list duplicates, rules shadowed by an
+  earlier `DOMAIN-SUFFIX`, and that `surge.conf` references every list
+  once, in profile order:
 
 ```
 python3 scripts/validate.py
