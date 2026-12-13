@@ -25,6 +25,8 @@ Insert order is CN, then MY, then US: where a curated CN range overlaps
 an RIR MY/US allocation, the RIR allocation wins.
 """
 import ipaddress
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -82,10 +84,21 @@ SAMPLES = {
 }
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "blogkkc-geoip-build"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def fetch(url, attempts=4):
+    # RIR FTP-over-HTTPS endpoints occasionally drop the TLS connection
+    # mid-handshake (SSL UNEXPECTED_EOF); retry with backoff.
+    last = None
+    for i in range(attempts):
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "blogkkc-geoip-build"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
+            last = e
+            print(f"fetch {url} failed ({e}); retry {i + 1}/{attempts}")
+            time.sleep(5 * (i + 1))
+    raise last
 
 
 def load_cidr_text(text):
