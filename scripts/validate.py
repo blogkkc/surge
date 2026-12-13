@@ -13,6 +13,9 @@ Checks:
   4. surge.conf references every rules/*.conf exactly once, in profile
      order, via this repo's raw URLs -- so a rename cannot silently
      break the managed profile.
+  5. surge.conf points geoip-maxmind-url at this repo's
+     geoip/Country.mmdb (MY+US+CN) and keeps the GEOIP rules
+     MY,DIRECT / US,DIRECT / CN,China in that order before FINAL.
 
 Usage: python3 scripts/validate.py [repo-root]
 """
@@ -97,6 +100,20 @@ if conf.exists():
         errors.append(
             f"surge.conf: RULE-SET order {referenced} != profile order "
             f"{PROFILE_ORDER}")
+    conf_text = conf.read_text(encoding="utf-8")
+    geoip_url = ("geoip-maxmind-url = https://raw.githubusercontent.com/"
+                 "blogkkc/surge/main/geoip/Country.mmdb")
+    if geoip_url not in conf_text:
+        errors.append("surge.conf: geoip-maxmind-url must point at "
+                      "blogkkc/surge geoip/Country.mmdb")
+    geoip_rules = re.findall(r"^GEOIP,([A-Z]{2}),([A-Za-z]+)",
+                             conf_text, flags=re.MULTILINE)
+    if geoip_rules != [("MY", "DIRECT"), ("US", "DIRECT"), ("CN", "China")]:
+        errors.append(
+            f"surge.conf: GEOIP rules {geoip_rules} != "
+            "[MY,DIRECT / US,DIRECT / CN,China]")
+    if not (ROOT / "geoip" / "Country.mmdb").exists():
+        errors.append("geoip/Country.mmdb: missing")
 else:
     errors.append("surge.conf: missing")
 
