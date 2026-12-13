@@ -1,0 +1,19 @@
+#!name=X（Twitter）综合去广告 · Zika
+#!desc=Zika 自维护的 X 去广告规则。仅适用于浏览器 / PWA 打开的 x.com：过滤主页时间线响应中的推广条目。原生 App 存在证书锁定，本模块对其无效。由 Stash 覆写转换而来（response-jq 改为等价 JS 脚本）。
+#!author=zika
+#!homepage=https://github.com/iZikaLi/-Stash-config
+#!icon=https://raw.githubusercontent.com/iZikaLi/-Stash-config/main/Stash/Icons/x.png
+#!category=去广告
+#!system=ios
+
+# 原配置：https://raw.githubusercontent.com/iZikaLi/-Stash-config/refs/heads/main/Stash/去广告/X-No-Ads-Zika-2026.stoverride
+# 转换说明：Stash 的 response-jq 在 Surge 里没有对应类型，改为
+# type=http-response 脚本 modules/scripts/x-no-ads.js，过滤逻辑一致：
+# 删除 entryId 以 promoted 开头、或带 promotedMetadata 的时间线条目，
+# 结构不符时原样返回。需要开启 MITM 并信任证书。
+
+[MITM]
+hostname = %APPEND% x.com
+
+[Script]
+X-No-Ads = type=http-response, pattern=^https:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(?:HomeTimeline|HomeLatestTimeline)(?:\?.*)?$, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/blogkkc/surge/main/modules/scripts/x-no-ads.js, timeout=10
