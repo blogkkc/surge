@@ -61,6 +61,16 @@ Rule updates propagate automatically: edit a `.conf` file, commit, and
 Surge picks up the change within the update interval (or force-refresh from
 the app).
 
+## GeoIP database
+
+`geoip/Country.mmdb` is a self-built GeoIP database containing only
+**MY + US + CN** (about 1.1 MB; CN ~8.7k, MY ~1.1k, US ~40.7k merged
+CIDRs). `surge.conf` loads it via `geoip-maxmind-url` and routes
+`GEOIP,MY,DIRECT`, `GEOIP,US,DIRECT`, `GEOIP,CN,China` before
+`FINAL,DIRECT` — any other IP returns no country. Sources, build
+script and weekly auto-rebuild are documented in
+[`geoip/README.md`](geoip/README.md).
+
 ## Maintenance
 
 - Missed a domain? Check the app's activity log, add one line to the
@@ -68,8 +78,8 @@ the app).
 - Site broke after a Reject change? Comment the line out with `#` first.
 - `scripts/validate.py` (also run by GitHub Actions on every push)
   checks line format, cross-list duplicates, rules shadowed by an
-  earlier `DOMAIN-SUFFIX`, and that `surge.conf` references every list
-  once, in profile order:
+  earlier `DOMAIN-SUFFIX`, that `surge.conf` references every list
+  once, in profile order, and that the GeoIP URL/rules stay wired:
 
 ```
 python3 scripts/validate.py
