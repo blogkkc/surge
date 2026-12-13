@@ -5,10 +5,12 @@ Build a Surge-compatible GeoIP Country.mmdb containing only MY + US + CN.
 Sources (downloaded at build time, see README in this folder):
 - CN IPv4: 17mon/china_ip_list (china_ip_list.txt)
 - CN IPv6: gaoyifan/china-operator-ip (china6.txt)
-- MY + US IPv4/IPv6: the five RIR delegated files (APNIC, ARIN, RIPE NCC,
-  LACNIC, AFRINIC), country code MY / US, status allocated / assigned.
-  All five are read because MY/US holders also receive allocations from
-  RIRs outside their region.
+- MY + US IPv4/IPv6: the APNIC, ARIN, RIPE NCC and LACNIC delegated
+  files, country code MY / US, status allocated / assigned. Several
+  RIRs are read because MY/US holders also receive allocations from
+  RIRs outside their region. AFRINIC is deliberately omitted: its
+  delegated file contains no MY/US records (checked 2026-12-13) and
+  its server drops TLS connections from GitHub Actions runners.
 
 Output: Country.mmdb in GeoLite2-Country format
   record = {country: {iso_code, geoname_id, names},
@@ -42,7 +44,8 @@ RIR_URLS = [
     "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
     "https://ftp.ripe.net/ripe/stats/delegated-ripencc-latest",
     "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-latest",
-    "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-latest",
+    # No AFRINIC: zero MY/US records there, and ftp.afrinic.net drops
+    # TLS from GitHub Actions runners (SSL UNEXPECTED_EOF).
 ]
 
 RECORDS = {

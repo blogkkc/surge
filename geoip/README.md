@@ -10,10 +10,12 @@ About 1.1 MB: CN ~8.7k merged CIDRs, MY ~1.1k, US ~40.7k.
 
 - CN IPv4: `17mon/china_ip_list`
 - CN IPv6: `gaoyifan/china-operator-ip` (`china6.txt`)
-- MY + US IPv4/IPv6: the five RIR delegated files (APNIC, ARIN,
-  RIPE NCC, LACNIC, AFRINIC), country code `MY` / `US`, status
-  `allocated` / `assigned`. All five are read because MY/US holders
-  also receive allocations from RIRs outside their region.
+- MY + US IPv4/IPv6: the APNIC, ARIN, RIPE NCC and LACNIC delegated
+  files, country code `MY` / `US`, status `allocated` / `assigned`.
+  Several RIRs are read because MY/US holders also receive allocations
+  from RIRs outside their region. AFRINIC is omitted on purpose: its
+  delegated file has no MY/US records (checked 2026-12-13) and its
+  server drops TLS connections from GitHub Actions runners.
 
 Insert order is CN, then MY, then US: where a curated CN range overlaps
 an RIR MY/US allocation, the RIR allocation wins.
