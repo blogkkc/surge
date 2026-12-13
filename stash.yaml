@@ -1,0 +1,238 @@
+# Stash (Clash) profile -- mirror of surge.conf in this repo.
+# Rule sets are shared: rules/*.conf are referenced below as classical
+# text rule-providers, so Surge and Stash always route the same way.
+# BEFORE USE: add your proxy nodes (see proxy-providers below).
+# Never commit a real subscription URL or node credentials to this repo.
+# Logic: most traffic DIRECT abroad; China services -> China group;
+# AI -> AI group; US college mail (Microsoft 365 + Duo) -> School group
+# (US by default, or Microsoft revokes the session).
+# Telegram/WhatsApp/TikTok/Netflix/Disney/X get NO rules of their own:
+# they fall through to the final rule -> DIRECT.
+# Updated: 2026-12-13
+
+mode: rule
+log-level: info
+ipv6: false
+allow-lan: false
+unified-delay: true
+tcp-concurrent: true
+geo-auto-update: true
+geo-update-interval: 24
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - '*.arpa'
+  default-nameserver:
+    - 223.5.5.5
+    - 1.1.1.1
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  fallback:
+    - 1.1.1.1
+    - 8.8.8.8
+    - 9.9.9.9
+
+# --- Nodes ---
+# No nodes committed on purpose (same policy as surge.conf).
+#
+# Pick ONE way to bring in your nodes:
+#
+# 1) Subscription (recommended, keeps updates automatic):
+#    uncomment the block below and paste your provider's Clash URL.
+#
+# proxy-providers:
+#   subscription:
+#     type: http
+#     url: "https://airport.example.com/clash.yaml"
+#     interval: 86400
+#     path: ./providers/subscription.yaml
+#     health-check:
+#       enable: true
+#       url: http://www.gstatic.com/generate_204
+#       interval: 600
+#
+# 2) Paste plain nodes under proxies: (ss / vmess / trojan / hysteria2 /
+#    vless / ...), one mapping per node.
+#
+# Node names matter: the region groups below match on name via filter
+# regex (HK / SG / JP / US / TW / CN), same as in surge.conf.
+
+proxies: []
+
+proxy-groups:
+  # --- Resource pool (hidden): every node, from proxies and providers ---
+  - name: Nodes
+    type: select
+    proxies:
+      - DIRECT
+    include-all-proxies: true
+    include-all-providers: true
+    hidden: true
+
+  # --- Top-level groups shown in the UI ---
+  - name: PROXY
+    type: select
+    proxies:
+      - Nodes
+  - name: AUTO
+    type: url-test
+    proxies:
+      - Nodes
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+
+  # --- Region groups (name-filtered, mirror of surge.conf) ---
+  - name: HK
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)HK|HKG|Hong Kong|港'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+  - name: SG
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)SG|SGP|Singapore|新加坡|狮城'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+  - name: JP
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)JP|JPK|Japan|日本|东京|大阪'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+  - name: US
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)US|USA|United States|美国|洛杉矶|圣何塞|西雅图'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+  - name: TW
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)TW|TPE|Taiwan|台灣|台北'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+  - name: CN
+    type: url-test
+    include-all-proxies: true
+    include-all-providers: true
+    filter: '(?i)CN|CHN|China|中国|大陆|北京|上海|广州|深圳'
+    url: http://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+
+  # --- Functional groups ---
+  # China: mainland services geo-blocked abroad. Default DIRECT (most
+  # work fine from abroad); switch to CN/HK/TW when something degrades.
+  - name: China
+    type: select
+    proxies:
+      - DIRECT
+      - CN
+      - HK
+      - TW
+      - AUTO
+      - PROXY
+  # AI: services that need a supported region. Default US.
+  - name: AI
+    type: select
+    proxies:
+      - US
+      - AUTO
+      - PROXY
+      - JP
+      - SG
+  # School: US college mail (Microsoft 365) + Duo. Default US; sign-in
+  # and mail must share one US IP or Microsoft revokes the session.
+  - name: School
+    type: select
+    proxies:
+      - US
+      - AUTO
+      - PROXY
+
+# --- Rule sets: same files surge.conf uses, classical text format ---
+rule-providers:
+  my-direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/my-direct.conf
+    path: ./rules/my-direct.conf
+    interval: 86400
+  reject:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/reject.conf
+    path: ./rules/reject.conf
+    interval: 86400
+  ai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/ai.conf
+    path: ./rules/ai.conf
+    interval: 86400
+  us:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/us.conf
+    path: ./rules/us.conf
+    interval: 86400
+  china:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/china.conf
+    path: ./rules/china.conf
+    interval: 86400
+  douyin:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blogkkc/surge/main/rules/douyin.conf
+    path: ./rules/douyin.conf
+    interval: 86400
+
+# Order matters: my-direct, reject, ai, us, china, douyin.
+# us sits after ai so copilot.microsoft.com keeps hitting AI before
+# us.conf's microsoft.com suffix can claim it.
+rules:
+  - RULE-SET,my-direct,DIRECT
+  - RULE-SET,reject,REJECT
+  - RULE-SET,ai,AI
+  - RULE-SET,us,School
+  - RULE-SET,china,China
+  - RULE-SET,douyin,China
+  # Private / LAN ranges and .local (mirror of Surge's built-in LAN set)
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  # Everything else with a Chinese IP -> China group
+  - GEOIP,CN,China
+  # Catch-all: direct abroad
+  - MATCH,DIRECT
