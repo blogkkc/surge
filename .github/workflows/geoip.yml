@@ -1,0 +1,31 @@
+name: geoip
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mmdb_writer netaddr maxminddb
+      - run: python3 geoip/build_geoip.py
+      - name: Commit Country.mmdb if changed
+        run: |
+          if git diff --quiet -- geoip/Country.mmdb; then
+            echo "Country.mmdb unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geoip/Country.mmdb
+          git commit -m "Update GEOIP Country.mmdb MY+US+CN"
+          git push
