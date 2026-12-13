@@ -56,12 +56,6 @@ IP-CIDR, 1.2.3.0/24, no-resolve
    `https://raw.githubusercontent.com/blogkkc/surge/main/surge.conf`.
    The `#!MANAGED-CONFIG` header keeps the profile and all rule sets
    auto-updating (24h interval).
-4. Stash users: import `stash.yaml` instead —
-   `https://raw.githubusercontent.com/blogkkc/surge/main/stash.yaml`.
-   It mirrors surge.conf (same groups, same order) and references the
-   same `rules/*.conf` files as classical text rule-providers, so both
-   clients always route identically. Add nodes via the commented
-   `proxy-providers` block or paste them under `proxies:`.
 
 Rule updates propagate automatically: edit a `.conf` file, commit, and
 Surge picks up the change within the update interval (or force-refresh from

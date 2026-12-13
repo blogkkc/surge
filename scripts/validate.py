@@ -13,9 +13,6 @@ Checks:
   4. surge.conf references every rules/*.conf exactly once, in profile
      order, via this repo's raw URLs -- so a rename cannot silently
      break the managed profile.
-  5. stash.yaml (if present) references the same rule sets as classical
-     rule-providers, in the same profile order, so the Stash mirror
-     cannot silently drift from surge.conf.
 
 Usage: python3 scripts/validate.py [repo-root]
 """
@@ -102,24 +99,6 @@ if conf.exists():
             f"{PROFILE_ORDER}")
 else:
     errors.append("surge.conf: missing")
-
-# stash.yaml must mirror the same rule sets in the same order.
-stash = ROOT / "stash.yaml"
-if stash.exists():
-    text = stash.read_text(encoding="utf-8")
-    provider_urls = re.findall(
-        r"url:\s*" + re.escape(RAW_PREFIX) + r"([A-Za-z0-9._-]+\.conf)",
-        text)
-    if provider_urls != PROFILE_ORDER:
-        errors.append(
-            f"stash.yaml: rule-provider order {provider_urls} != "
-            f"profile order {PROFILE_ORDER}")
-    referenced = re.findall(r"-\s*RULE-SET,([A-Za-z0-9._-]+),", text)
-    expected = [name.removesuffix(".conf") for name in PROFILE_ORDER]
-    if referenced != expected:
-        errors.append(
-            f"stash.yaml: RULE-SET order {referenced} != "
-            f"profile order {expected}")
 
 if errors:
     print("\n".join(errors))
