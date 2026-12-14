@@ -1,0 +1,107 @@
+#!name=HTTPDNS 防绕行
+#!desc=纯网络层拦截常见云厂商与 App 内置 HTTPDNS 入口，防止 App 绕过 Surge 的 DNS 分流（广告请求借此躲开规则），零 MITM。参数：reject_mode=通用关键词与公有云域名，block_app_dns=App 私有调度域名，block_cloud_ip=公共 HTTPDNS IP；可选 REJECT（推荐，快速回落常规 DNS）/ REJECT-DROP，后两项还可设 DIRECT 放行。
+#!author=your98k
+#!homepage=https://github.com/your98k/Rule-Hub
+#!icon=https://raw.githubusercontent.com/your98k/Rule-Hub/main/assets/icons/HTTPDNSGuard.png
+#!category=去广告, 网络
+#!system=ios
+#!arguments=reject_mode:REJECT, block_app_dns:REJECT, block_cloud_ip:REJECT
+#!arguments-desc=reject_mode / block_app_dns / block_cloud_ip 三组拦截方式：REJECT 立即拒绝（推荐，促使客户端快速回落常规 DNS），REJECT-DROP 静默丢弃；block_app_dns 与 block_cloud_ip 还可设 DIRECT 直连放行（个别 App 无法联网时用）。
+
+# 原配置：https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/HTTPDNSGuard.stoverride
+# 转换说明：Stash 覆写的三组原生参数改为 Surge 模块参数，规则逐条照搬；
+# Clash 的 no-track 选项 Surge 不支持，已去掉；pre-matching 与 no-resolve 保留。
+# 不需要 MITM。个别 App 断网时，先把 block_app_dns 改 DIRECT 验证。
+
+[Rule]
+# --- 通用 HTTPDNS / HTTPSDNS 关键词 ---
+DOMAIN-KEYWORD,httpdns,{{{reject_mode}}},pre-matching
+DOMAIN-KEYWORD,httpsdns,{{{reject_mode}}},pre-matching
+
+# --- 公有云 HTTPDNS 域名（阿里云 / 百度云 / 华为云 / 金山云） ---
+DOMAIN,httpdns.alicdn.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns-api.aliyuncs.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns-sc.aliyuncs.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.baidu.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpsdns.baidu.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.bcelive.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.baidubce.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.n.shifen.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.huaweicloud.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.c.cdnhwc2.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.platform.dbankcloud.cn,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns.platform.dbankcloud.com,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns-browser.platform.dbankcloud.cn,{{{reject_mode}}},pre-matching
+DOMAIN,httpdns1.cc.cdnhwc5.com,{{{reject_mode}}},pre-matching
+DOMAIN,hdns.ksyun.com,{{{reject_mode}}},pre-matching
+
+# --- 主流 App 私有 HTTPDNS / AMDC 调度域名 ---
+DOMAIN,amdc.alipay.com,{{{block_app_dns}}}
+DOMAIN,amdc.m.taobao.com,{{{block_app_dns}}}
+DOMAIN,ucdc.upaas.quark.cn,{{{block_app_dns}}}
+DOMAIN,httpdns.danuoyi.tbcache.com,{{{block_app_dns}}}
+DOMAIN,dns.weixin.qq.com,{{{block_app_dns}}}
+DOMAIN,dns.weixin.qq.com.cn,{{{block_app_dns}}}
+DOMAIN,aedns.weixin.qq.com,{{{block_app_dns}}}
+DOMAIN,httpdns.kg.qq.com,{{{block_app_dns}}}
+DOMAIN,serveraddr.service.kugou.com,{{{block_app_dns}}}
+DOMAIN,twns.p2ptun.qq.com,{{{block_app_dns}}}
+DOMAIN,tp2p.kg.qq.com,{{{block_app_dns}}}
+DOMAIN,dns2.q2cdn.com,{{{block_app_dns}}}
+DOMAIN,httpdns.music.163.com,{{{block_app_dns}}}
+DOMAIN,httpdns.n.netease.com,{{{block_app_dns}}}
+DOMAIN,httpdns-sdk.n.netease.com,{{{block_app_dns}}}
+DOMAIN,httpdns.yunxindns.com,{{{block_app_dns}}}
+DOMAIN,lofter.httpdns.c.163.com,{{{block_app_dns}}}
+DOMAIN,music.httpdns.c.163.com,{{{block_app_dns}}}
+DOMAIN,dns.jd.com,{{{block_app_dns}}}
+DOMAIN,httpdns.meituan.com,{{{block_app_dns}}}
+DOMAIN,httpdnsmultiapi.meituan.com,{{{block_app_dns}}}
+DOMAIN,httpdnsmultiapivip.meituan.com,{{{block_app_dns}}}
+DOMAIN,cdndns.kwd.inkuai.com,{{{block_app_dns}}}
+DOMAIN,hdns.k-dyn.com,{{{block_app_dns}}}
+DOMAIN,kuaishou.httpdns.pro,{{{block_app_dns}}}
+DOMAIN,httpdns.kwd.inkuai.com,{{{block_app_dns}}}
+DOMAIN,apidns.kwd.inkuai.com,{{{block_app_dns}}}
+DOMAIN,apidns-js.kwd.inkuai.com,{{{block_app_dns}}}
+DOMAIN,httpdns.bilivideo.com,{{{block_app_dns}}}
+DOMAIN,doh.ptqy.gitv.tv,{{{block_app_dns}}}
+DOMAIN,dns.iqiyi.com,{{{block_app_dns}}}
+DOMAIN,doh.iqiyi.com,{{{block_app_dns}}}
+DOMAIN,dns.qiyipic.iqiyi.com,{{{block_app_dns}}}
+DOMAIN,dns.weibo.cn,{{{block_app_dns}}}
+DOMAIN,hd.xiaojukeji.com,{{{block_app_dns}}}
+DOMAIN,httpdns.browser.miui.com,{{{block_app_dns}}}
+DOMAIN,resolver.msg.xiaomi.net,{{{block_app_dns}}}
+DOMAIN,httpdns.ocloud.heytapmobi.com,{{{block_app_dns}}}
+DOMAIN,httpdns.push.heytapmobi.com,{{{block_app_dns}}}
+DOMAIN,httpdns.push.oppomobile.com,{{{block_app_dns}}}
+DOMAIN,httpdns.ocloud.oppomobile.com,{{{block_app_dns}}}
+DOMAIN,dotserver.douyucdn.cn,{{{block_app_dns}}}
+DOMAIN,yyapp-httpdns.gslb.yy.com,{{{block_app_dns}}}
+DOMAIN,union-httpdns.gslb.yy.com,{{{block_app_dns}}}
+DOMAIN,yuyin-httpdns.gslb.yy.com,{{{block_app_dns}}}
+DOMAIN,httpdns-v6.gslb.yy.com,{{{block_app_dns}}}
+DOMAIN,httpdns.zybang.com,{{{block_app_dns}}}
+DOMAIN,httpdns.calorietech.com,{{{block_app_dns}}}
+DOMAIN,httpdns.immomo.com,{{{block_app_dns}}}
+DOMAIN,httpdns.cctv.com,{{{block_app_dns}}}
+DOMAIN,gslbali.ximalaya.com,{{{block_app_dns}}}
+
+# --- 云厂商与大厂公共 HTTPDNS IP（no-resolve，不触发本地 DNS） ---
+IP-CIDR,203.107.1.0/24,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,119.29.29.98/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,119.29.29.99/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,180.76.76.200/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,101.124.19.122/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,59.111.239.61/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,59.111.239.62/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,115.236.121.51/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,115.236.121.195/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,39.97.130.51/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,39.97.128.148/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,116.85.2.41/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,116.85.3.39/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,123.207.209.142/32,{{{block_cloud_ip}}},no-resolve
+IP-CIDR,139.199.240.84/32,{{{block_cloud_ip}}},no-resolve
