@@ -95,3 +95,10 @@ script and weekly auto-rebuild are documented in
 ```
 python3 scripts/validate.py
 ```
+
+## License
+
+Original work in this repo is [MIT](LICENSE). The modules in
+`modules/` are conversions of third-party work (zika / iZikaLi,
+your98k) and are not covered by the MIT License — see
+[`NOTICE`](NOTICE) for sources and attribution.

@@ -1,0 +1,23 @@
+Third-party components
+======================
+
+The MIT License in this repository covers only the original work by
+blogkkc: the rule sets in rules/, surge.conf, the GeoIP build script
+and documentation in geoip/, scripts/validate.py, and the docs.
+
+The following modules are conversions of third-party work. They are
+NOT covered by this repository's MIT License; all rights remain with
+their original authors. They are included for personal use with
+attribution, and will be removed on the original author's request.
+
+- modules/x-no-ads.sgmodule and modules/scripts/x-no-ads.js
+  Converted from "X-No-Ads-Zika-2026.stoverride" by zika (iZikaLi):
+  https://github.com/iZikaLi/-Stash-config
+
+- modules/douyin-no-ads.sgmodule
+  Converted from "Douyin-No-Ads-Zika.stoverride" by zika (iZikaLi):
+  https://github.com/iZikaLi/-Stash-config
+
+- modules/httpdns-guard.sgmodule
+  Converted from "HTTPDNSGuard.stoverride" by your98k:
+  https://github.com/your98k/Rule-Hub
