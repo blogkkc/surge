@@ -1,23 +1,24 @@
-#!name=抖音综合去广告 · Zika
-#!desc=Zika 自维护的抖音去广告规则。由 Stash 覆写转换而来（url-rewrite reject 改为 Surge URL Rewrite）。
+#!name=Douyin Ad Block - Zika
+#!desc=Self-maintained Douyin ad-blocking rules by Zika, converted from Stash override (url-rewrite reject -> Surge URL Rewrite). Requires MITM with a trusted CA.
 #!author=zika
 #!homepage=https://github.com/iZikaLi/-Stash-config
 #!icon=https://raw.githubusercontent.com/iZikaLi/-Stash-config/main/Stash/Icons/douyin.png
-#!category=去广告
+#!category=AdBlock
 #!system=ios
 
-# 原配置：https://raw.githubusercontent.com/iZikaLi/-Stash-config/refs/heads/main/Stash/去广告/Douyin-No-Ads-Zika.stoverride
-# 转换说明：Stash 的 http.url-rewrite reject 与 Surge [URL Rewrite] 的
-# "- reject" 等价，规则逐条照搬。需要开启 MITM 并信任证书。
-# 注：穿山甲两个域名在本仓库 rules/reject.conf 里已整域 REJECT，
-# 本模块的增量主要是 webcast-open.douyin.com 的直播 feed 接口。
+# Source: https://raw.githubusercontent.com/iZikaLi/-Stash-config/refs/heads/main/Stash/去广告/Douyin-No-Ads-Zika.stoverride
+# Conversion note: Stash http.url-rewrite reject maps directly to Surge
+# [URL Rewrite] "- reject". Requires MITM enabled and CA trusted in Surge.
+# Note: The two Pangle SDK domains are already domain-blocked in
+# rules/reject.conf; the main addition here is the webcast-open.douyin.com
+# live feed endpoint.
 
 [MITM]
 hostname = %APPEND% webcast-open.douyin.com, api-access.pangolin-sdk-toutiao.com, sf3-fe-tos.pglstatp-toutiao.com
 
 [URL Rewrite]
 ^https?:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/feed\/\?.*$ - reject
-# 穿山甲广告 SDK（字节跳动系通用）
+# ByteDance Pangle ad SDK
 ^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads(?:\?.*)?$ - reject
 ^https?:\/\/api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/server_bidding\/pre_fetch\/.*$ - reject
 ^https?:\/\/sf3-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/renderer\/.*$ - reject

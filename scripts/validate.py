@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Surge rule-set files and their wiring in surge.conf.
+"""Validate Surge rule-set files, modules, and their wiring in surge.conf.
 
 Checks:
   1. Line format: TYPE, value[, option] -- no policy inside a rule set.
@@ -16,6 +16,8 @@ Checks:
   5. surge.conf points geoip-maxmind-url at this repo's
      geoip/Country.mmdb (MY+US+CN) and keeps the GEOIP rules
      MY,DIRECT / US,DIRECT / CN,China in that order before FINAL.
+  6. modules/*.sgmodule have required headers (#!name, #!desc), valid
+     [Rule] entries, and valid local script-path references.
 
 Usage: python3 scripts/validate.py [repo-root]
 """
@@ -27,16 +29,19 @@ ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
     pathlib.Path(__file__).resolve().parent.parent
 PROFILE_ORDER = ["my-direct.conf", "reject.conf", "ai.conf", "us.conf",
                  "china.conf", "douyin.conf"]
-RAW_PREFIX = "https://raw.githubusercontent.com/blogkkc/surge/main/rules/"
+REPO_RAW_PREFIX = "https://raw.githubusercontent.com/blogkkc/surge/main/"
+RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
 TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6",
          "IP-SUFFIX", "IP-ASN", "GEOIP", "PROCESS-NAME", "USER-AGENT",
          "URL-REGEX", "DEST-PORT", "SRC-IP-CIDR"}
 OPTIONS = {"no-resolve", "extended-matching"}
+MODULE_RULE_OPTIONS = OPTIONS | {"pre-matching"}
 
 errors = []
 seen = {}          # (type, value) -> "file:line"
 earlier_suffixes = []  # (suffix, "file:line") in profile order
 rule_count = 0
+module_count = 0
 
 
 def covered_by(value, suffix):
@@ -93,14 +98,14 @@ for name in PROFILE_ORDER:
 # surge.conf must reference each list once, in profile order.
 conf = ROOT / "surge.conf"
 if conf.exists():
+    conf_text = conf.read_text(encoding="utf-8")
     referenced = re.findall(
         r"^RULE-SET," + re.escape(RAW_PREFIX) + r"([A-Za-z0-9._-]+\.conf),",
-        conf.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        conf_text, flags=re.MULTILINE)
     if referenced != PROFILE_ORDER:
         errors.append(
             f"surge.conf: RULE-SET order {referenced} != profile order "
             f"{PROFILE_ORDER}")
-    conf_text = conf.read_text(encoding="utf-8")
     geoip_url = ("geoip-maxmind-url = https://raw.githubusercontent.com/"
                  "blogkkc/surge/main/geoip/Country.mmdb")
     if geoip_url not in conf_text:
@@ -117,8 +122,45 @@ if conf.exists():
 else:
     errors.append("surge.conf: missing")
 
+# Validate modules/*.sgmodule
+modules_dir = ROOT / "modules"
+if modules_dir.exists():
+    for mod in sorted(modules_dir.glob("*.sgmodule")):
+        module_count += 1
+        text = mod.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        has_name = any(l.startswith("#!name=") and l[7:].strip() for l in lines)
+        has_desc = any(l.startswith("#!desc=") and l[7:].strip() for l in lines)
+        if not has_name:
+            errors.append(f"modules/{mod.name}: missing #!name= header")
+        if not has_desc:
+            errors.append(f"modules/{mod.name}: missing #!desc= header")
+
+        section = None
+        for lineno, raw in enumerate(lines, 1):
+            line = raw.strip()
+            if not line or line.startswith("#") or line.startswith("//"):
+                continue
+            if line.startswith("[") and line.endswith("]"):
+                section = line[1:-1].strip()
+                continue
+            where = f"modules/{mod.name}:{lineno}"
+            if section == "Rule":
+                parts = [p.strip() for p in line.split(",")]
+                if len(parts) < 3 or parts[0].upper() not in TYPES or not parts[1] or not parts[2]:
+                    errors.append(f"{where}: bad module rule: {raw}")
+                    continue
+                if any(p not in MODULE_RULE_OPTIONS for p in parts[3:]):
+                    errors.append(f"{where}: bad module rule options: {raw}")
+            elif section == "Script":
+                m = re.search(r"script-path=([^,\s]+)", line)
+                if m and m.group(1).startswith(REPO_RAW_PREFIX):
+                    rel = m.group(1)[len(REPO_RAW_PREFIX):]
+                    if not (ROOT / rel).exists():
+                        errors.append(f"{where}: missing referenced script: {rel}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {rule_count} rules, no duplicates, nothing shadowed, "
-      "surge.conf wiring clean.")
+print(f"OK: {rule_count} rules, {module_count} modules, no duplicates, "
+      "nothing shadowed, surge.conf wiring clean.")

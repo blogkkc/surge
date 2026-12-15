@@ -1,6 +1,6 @@
 # surge
 
-Self-maintained Surge for iOS remote rule sets for an overseas (inbound / 回国) setup.
+Self-maintained Surge for iOS remote rule sets and optional modules for an overseas (inbound / 回国) setup.
 No third-party rule sets are used. Every domain here was added on purpose.
 
 **This repo is the source of truth.** The lists were originally converted
@@ -14,18 +14,29 @@ re-sync from the Quantumult X repo.
 
 | File | Policy in Surge | What goes in it |
 | --- | --- | --- |
-| `rules/my-direct.conf` | `DIRECT` | Residence-country local services, Apple, Microsoft system services |
-| `rules/reject.conf` | `REJECT` | Ad / tracking domains |
-| `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (DOMAIN rules only), Copilot, Perplexity, Grok, etc. |
+| `rules/my-direct.conf` | `DIRECT` | Residence-country local services (Malaysia), WhatsApp, Apple, Microsoft system services |
+| `rules/reject.conf` | `REJECT` | Ad / tracking domains, Douyin ad SDK |
+| `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (narrow rules), Copilot, Perplexity, Grok, etc. |
 | `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA — must leave from a US IP or Microsoft revokes the session |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
-| `rules/douyin.conf` | `China` | Douyin API + video CDN (amemv.com, douyinvod.com) — Douyin modifies IP, so these follow the China group |
+| `rules/douyin.conf` | `China` | Douyin API + video CDN (`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`) — Douyin modifies IP, so these follow the China group |
 
-Telegram, WhatsApp, TikTok, Netflix, Disney+ and X are intentionally
-**not** listed anywhere: they fall through to the profile's last rule,
-`FINAL,DIRECT`.
+Telegram, TikTok, Netflix, Disney+ and X are intentionally **not** listed
+anywhere: they fall through to the profile's last rule, `FINAL,DIRECT`.
 
 YouTube and Spotify are intentionally **not** listed yet.
+
+## Modules (`modules/`)
+
+Optional Surge modules that can be installed individually via URL (Modules → Install New Module):
+
+| Module | MITM | What it does | Raw URL |
+| --- | --- | --- | --- |
+| `modules/httpdns-guard.sgmodule` | No | Blocks common cloud and app built-in HTTPDNS endpoints so apps cannot bypass Surge DNS routing. Supports arguments `reject_mode`, `block_app_dns`, `block_cloud_ip` (`REJECT` / `REJECT-DROP` / `DIRECT`). | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/httpdns-guard.sgmodule` |
+| `modules/douyin-no-ads.sgmodule` | Yes | Blocks Douyin live feed and Pangle ad endpoints via URL Rewrite. | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/douyin-no-ads.sgmodule` |
+| `modules/x-no-ads.sgmodule` | Yes | Filters promoted timeline entries on browser/PWA `x.com` via `modules/scripts/x-no-ads.js` (does not affect the native app due to certificate pinning). | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/x-no-ads.sgmodule` |
+
+> **MITM note:** `surge.conf` keeps `[MITM]` off by default. If you enable `douyin-no-ads.sgmodule` or `x-no-ads.sgmodule`, enable MITM and trust the Surge CA in the app.
 
 ## Rule format
 
@@ -39,8 +50,8 @@ IP-CIDR, 1.2.3.0/24, no-resolve
 ```
 
 - Prefer `DOMAIN-SUFFIX` for a whole service, `DOMAIN` when only one
-  subdomain should move (e.g. `v.qq.com`, `music.163.com`,
-  `gemini.google.com` — never pull all of `qq.com` / `google.com` in).
+  subdomain should move (e.g. `v.qq.com`, `music.163.com`, `gemini.google.com` — never pull
+  all of `qq.com` / `google.com` in).
 - A domain suffix may live in **only one** list. First match wins in Surge,
   and the profile order is: my-direct, reject, ai, us, china, douyin.
 
@@ -78,8 +89,8 @@ script and weekly auto-rebuild are documented in
 - Site broke after a Reject change? Comment the line out with `#` first.
 - `scripts/validate.py` (also run by GitHub Actions on every push)
   checks line format, cross-list duplicates, rules shadowed by an
-  earlier `DOMAIN-SUFFIX`, that `surge.conf` references every list
-  once, in profile order, and that the GeoIP URL/rules stay wired:
+  earlier `DOMAIN-SUFFIX`, `surge.conf` rule-set & GeoIP wiring, and
+  `modules/*.sgmodule` headers, rule syntax, and local script paths:
 
 ```
 python3 scripts/validate.py

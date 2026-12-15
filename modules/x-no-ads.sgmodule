@@ -1,16 +1,17 @@
-#!name=X（Twitter）综合去广告 · Zika
-#!desc=Zika 自维护的 X 去广告规则。仅适用于浏览器 / PWA 打开的 x.com：过滤主页时间线响应中的推广条目。原生 App 存在证书锁定，本模块对其无效。由 Stash 覆写转换而来（response-jq 改为等价 JS 脚本）。
+#!name=X (Twitter) Ad Block - Zika
+#!desc=Filters promoted entries from X home timeline responses for browser / PWA x.com. Ineffective on the native app due to certificate pinning. Converted from Stash override (response-jq -> Surge JS script). Requires MITM with a trusted CA.
 #!author=zika
 #!homepage=https://github.com/iZikaLi/-Stash-config
 #!icon=https://raw.githubusercontent.com/iZikaLi/-Stash-config/main/Stash/Icons/x.png
-#!category=去广告
+#!category=AdBlock
 #!system=ios
 
-# 原配置：https://raw.githubusercontent.com/iZikaLi/-Stash-config/refs/heads/main/Stash/去广告/X-No-Ads-Zika-2026.stoverride
-# 转换说明：Stash 的 response-jq 在 Surge 里没有对应类型，改为
-# type=http-response 脚本 modules/scripts/x-no-ads.js，过滤逻辑一致：
-# 删除 entryId 以 promoted 开头、或带 promotedMetadata 的时间线条目，
-# 结构不符时原样返回。需要开启 MITM 并信任证书。
+# Source: https://raw.githubusercontent.com/iZikaLi/-Stash-config/refs/heads/main/Stash/去广告/X-No-Ads-Zika-2026.stoverride
+# Conversion note: Surge has no response-jq directive, so this uses the
+# equivalent type=http-response script at modules/scripts/x-no-ads.js:
+# drops entries whose entryId starts with "promoted" or that contain
+# promotedMetadata, passing unexpected payloads through untouched.
+# Requires MITM enabled and CA trusted in Surge.
 
 [MITM]
 hostname = %APPEND% x.com
