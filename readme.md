@@ -1,7 +1,9 @@
 # surge
 
 Self-maintained Surge for iOS remote rule sets and optional modules for an overseas (inbound / 回国) setup.
-No third-party rule sets are used. Every domain here was added on purpose.
+Every domain in the hand-maintained sets was added on purpose. The one
+exception is `rules/reject-h2y.conf`, an imported third-party ad-block
+list kept in its own file (see below and [`NOTICE`](NOTICE)).
 
 **This repo is the source of truth.** The lists were originally converted
 from [`quantumult-x`](https://github.com/devkkchan/quantumult-x) (same lists,
@@ -15,7 +17,8 @@ re-sync from the Quantumult X repo.
 | File | Policy in Surge | What goes in it |
 | --- | --- | --- |
 | `rules/my-direct.conf` | `DIRECT` | Residence-country local services (Malaysia), WhatsApp, Apple, Microsoft system services |
-| `rules/reject.conf` | `REJECT` | Ad / tracking domains, Douyin ad SDK |
+| `rules/reject.conf` | `REJECT` | Ad / tracking domains, Douyin ad SDK (hand-maintained) |
+| `rules/reject-h2y.conf` | `REJECT` | Imported h2y Shadowrocket-ADBlock-Rules ad list, 16227 rules, upstream build 2021-03-29 — third-party, kept separate from `reject.conf`; disable its `RULE-SET` line first if a site/app breaks |
 | `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (narrow rules), Copilot, Perplexity, Grok, etc. |
 | `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA — must leave from a US IP or Microsoft revokes the session |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
@@ -53,7 +56,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
   subdomain should move (e.g. `v.qq.com`, `music.163.com`, `gemini.google.com` — never pull
   all of `qq.com` / `google.com` in).
 - A domain suffix may live in **only one** list. First match wins in Surge,
-  and the profile order is: my-direct, reject, ai, us, china, douyin.
+  and the profile order is: my-direct, reject, reject-h2y, ai, us, china, douyin.
 
 ## Setup
 
@@ -100,5 +103,6 @@ python3 scripts/validate.py
 
 Original work in this repo is [MIT](LICENSE). The modules in
 `modules/` are conversions of third-party work (zika / iZikaLi,
-your98k) and are not covered by the MIT License — see
-[`NOTICE`](NOTICE) for sources and attribution.
+your98k), and `rules/reject-h2y.conf` is a converted third-party
+ad-block list (h2y / Moshel); none of those are covered by the MIT
+License — see [`NOTICE`](NOTICE) for sources and attribution.

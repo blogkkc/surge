@@ -2,10 +2,11 @@ Third-party components
 ======================
 
 The MIT License in this repository covers only the original work by
-blogkkc: the rule sets in rules/, surge.conf, the GeoIP build script
+blogkkc: the hand-maintained rule sets in rules/ (all except
+rules/reject-h2y.conf), surge.conf, the GeoIP build script
 and documentation in geoip/, scripts/validate.py, and the docs.
 
-The following modules are conversions of third-party work. They are
+The following components are conversions of third-party work. They are
 NOT covered by this repository's MIT License; all rights remain with
 their original authors. They are included for personal use with
 attribution, and will be removed on the original author's request.
@@ -21,3 +22,9 @@ attribution, and will be removed on the original author's request.
 - modules/httpdns-guard.sgmodule
   Converted from "HTTPDNSGuard.stoverride" by your98k:
   https://github.com/your98k/Rule-Hub
+
+- rules/reject-h2y.conf
+  Converted from "sr_backcn_ad.conf" (Shadowrocket-ADBlock-Rules)
+  by Moshel / h2y, upstream build 2021-03-29:
+  https://h2y.github.io/Shadowrocket-ADBlock-Rules/sr_backcn_ad.conf
+  https://github.com/h2y/Shadowrocket-ADBlock-Rules

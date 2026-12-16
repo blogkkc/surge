@@ -4,7 +4,8 @@
 Checks:
   1. Line format: TYPE, value[, option] -- no policy inside a rule set.
   2. Exact duplicates across all lists.
-  3. Shadowing in profile order (my-direct -> reject -> ai -> us -> china -> douyin):
+  3. Shadowing in profile order (my-direct -> reject -> reject-h2y ->
+     ai -> us -> china -> douyin):
      a rule that an earlier DOMAIN-SUFFIX already covers can never match,
      so it is an error. A narrow DOMAIN placed *before* a broader suffix
      in a later list is fine -- that is the intentional exception pattern
@@ -27,7 +28,8 @@ import sys
 
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
     pathlib.Path(__file__).resolve().parent.parent
-PROFILE_ORDER = ["my-direct.conf", "reject.conf", "ai.conf", "us.conf",
+PROFILE_ORDER = ["my-direct.conf", "reject.conf", "reject-h2y.conf",
+                 "ai.conf", "us.conf",
                  "china.conf", "douyin.conf"]
 REPO_RAW_PREFIX = "https://raw.githubusercontent.com/blogkkc/surge/main/"
 RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
@@ -39,13 +41,10 @@ MODULE_RULE_OPTIONS = OPTIONS | {"pre-matching"}
 
 errors = []
 seen = {}          # (type, value) -> "file:line"
-earlier_suffixes = []  # (suffix, "file:line") in profile order
+earlier_suffixes = {}  # suffix -> "file:line", in profile order
 rule_count = 0
 module_count = 0
 
-
-def covered_by(value, suffix):
-    return value == suffix or value.endswith("." + suffix)
 
 
 rules_dir = ROOT / "rules"
@@ -86,14 +85,21 @@ for name in PROFILE_ORDER:
             errors.append(f"{where}: duplicate of {seen[key]}: {line}")
         seen[key] = where
         if not duplicate and rtype in ("DOMAIN", "DOMAIN-SUFFIX"):
-            for suffix, swhere in earlier_suffixes:
-                if covered_by(value, suffix):
+            # A rule is shadowed iff it or any parent domain is an
+            # earlier DOMAIN-SUFFIX; check parents directly instead of
+            # scanning every earlier suffix (reject-h2y.conf alone has
+            # 16k+ suffixes, so the scan was quadratic).
+            labels = value.split(".")
+            for i in range(len(labels)):
+                suffix = ".".join(labels[i:])
+                if suffix in earlier_suffixes:
                     errors.append(
                         f"{where}: unreachable, already covered by "
-                        f"DOMAIN-SUFFIX,{suffix} at {swhere}: {line}")
+                        f"DOMAIN-SUFFIX,{suffix} at "
+                        f"{earlier_suffixes[suffix]}: {line}")
                     break
             if rtype == "DOMAIN-SUFFIX":
-                earlier_suffixes.append((value, where))
+                earlier_suffixes[value] = where
 
 # surge.conf must reference each list once, in profile order.
 conf = ROOT / "surge.conf"
