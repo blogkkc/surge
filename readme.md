@@ -35,9 +35,9 @@ Optional Surge modules that can be installed individually via URL (Modules → I
 
 | Module | MITM | What it does | Raw URL |
 | --- | --- | --- | --- |
-| `modules/httpdns-guard.sgmodule` | No | Blocks common cloud and app built-in HTTPDNS endpoints so apps cannot bypass Surge DNS routing. Supports arguments `reject_mode`, `block_app_dns`, `block_cloud_ip` (`REJECT` / `REJECT-DROP` / `DIRECT`). | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/httpdns-guard.sgmodule` |
-| `modules/douyin-no-ads.sgmodule` | Yes | Blocks Douyin live feed and Pangle ad endpoints via URL Rewrite. | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/douyin-no-ads.sgmodule` |
-| `modules/x-no-ads.sgmodule` | Yes | Filters promoted timeline entries on browser/PWA `x.com` via `modules/scripts/x-no-ads.js` (does not affect the native app due to certificate pinning). | `https://raw.githubusercontent.com/blogkkc/surge/main/modules/x-no-ads.sgmodule` |
+| `modules/httpdns-guard.sgmodule` | No | Blocks common cloud and app built-in HTTPDNS endpoints so apps cannot bypass Surge DNS routing. Supports arguments `reject_mode`, `block_app_dns`, `block_cloud_ip` (`REJECT` / `REJECT-DROP` / `DIRECT`). | `https://blogkkc.github.io/surge/modules/httpdns-guard.sgmodule` |
+| `modules/douyin-no-ads.sgmodule` | Yes | Blocks Douyin live feed and Pangle ad endpoints via URL Rewrite. | `https://blogkkc.github.io/surge/modules/douyin-no-ads.sgmodule` |
+| `modules/x-no-ads.sgmodule` | Yes | Filters promoted timeline entries on browser/PWA `x.com` via `modules/scripts/x-no-ads.js` (does not affect the native app due to certificate pinning). | `https://blogkkc.github.io/surge/modules/x-no-ads.sgmodule` |
 
 > **MITM note:** `surge.conf` keeps `[MITM]` off by default. If you enable `douyin-no-ads.sgmodule` or `x-no-ads.sgmodule`, enable MITM and trust the Surge CA in the app.
 
@@ -67,7 +67,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
    Surge-format URL via `policy-path` (see the comments in `surge.conf`).
    **Never commit a real subscription URL or node credentials.**
 3. In Surge for iOS: Profiles → Add → via URL →
-   `https://raw.githubusercontent.com/blogkkc/surge/main/surge.conf`.
+   `https://blogkkc.github.io/surge/surge.conf`.
    The `#!MANAGED-CONFIG` header keeps the profile and all rule sets
    auto-updating (24h interval).
 

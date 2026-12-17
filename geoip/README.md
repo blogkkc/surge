@@ -26,7 +26,7 @@ an RIR MY/US allocation, the RIR allocation wins.
 
 ```
 [General]
-geoip-maxmind-url = https://raw.githubusercontent.com/blogkkc/surge/main/geoip/Country.mmdb
+geoip-maxmind-url = https://blogkkc.github.io/surge/geoip/Country.mmdb
 disable-geoip-db-auto-update = false
 
 [Rule]

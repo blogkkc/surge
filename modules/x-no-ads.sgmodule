@@ -17,4 +17,4 @@
 hostname = %APPEND% x.com
 
 [Script]
-X-No-Ads = type=http-response, pattern=^https:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(?:HomeTimeline|HomeLatestTimeline)(?:\?.*)?$, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/blogkkc/surge/main/modules/scripts/x-no-ads.js, timeout=10
+X-No-Ads = type=http-response, pattern=^https:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(?:HomeTimeline|HomeLatestTimeline)(?:\?.*)?$, requires-body=true, max-size=0, script-path=https://blogkkc.github.io/surge/modules/scripts/x-no-ads.js, timeout=10

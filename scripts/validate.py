@@ -12,7 +12,7 @@ Checks:
      (e.g. copilot.microsoft.com in ai.conf, sdkapp.uve.weibo.com in
      reject.conf before weibo.com in china.conf).
   4. surge.conf references every rules/*.conf exactly once, in profile
-     order, via this repo's raw URLs -- so a rename cannot silently
+     order, via this repo's GitHub Pages URLs -- so a rename cannot silently
      break the managed profile.
   5. surge.conf points geoip-maxmind-url at this repo's
      geoip/Country.mmdb (MY+US+CN) and keeps the GEOIP rules
@@ -31,7 +31,7 @@ ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
 PROFILE_ORDER = ["my-direct.conf", "reject.conf", "reject-h2y.conf",
                  "ai.conf", "us.conf",
                  "china.conf", "douyin.conf"]
-REPO_RAW_PREFIX = "https://raw.githubusercontent.com/blogkkc/surge/main/"
+REPO_RAW_PREFIX = "https://blogkkc.github.io/surge/"
 RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
 TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6",
          "IP-SUFFIX", "IP-ASN", "GEOIP", "PROCESS-NAME", "USER-AGENT",
@@ -112,8 +112,8 @@ if conf.exists():
         errors.append(
             f"surge.conf: RULE-SET order {referenced} != profile order "
             f"{PROFILE_ORDER}")
-    geoip_url = ("geoip-maxmind-url = https://raw.githubusercontent.com/"
-                 "blogkkc/surge/main/geoip/Country.mmdb")
+    geoip_url = ("geoip-maxmind-url = https://blogkkc.github.io/"
+                 "surge/geoip/Country.mmdb")
     if geoip_url not in conf_text:
         errors.append("surge.conf: geoip-maxmind-url must point at "
                       "blogkkc/surge geoip/Country.mmdb")
