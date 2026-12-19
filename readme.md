@@ -21,6 +21,7 @@ re-sync from the Quantumult X repo.
 | `rules/reject-h2y.conf` | `REJECT` | Imported h2y Shadowrocket-ADBlock-Rules ad list, 16227 rules, upstream build 2021-03-29 — third-party, kept separate from `reject.conf`; disable its `RULE-SET` line first if a site/app breaks |
 | `rules/ai.conf` | `AI` | OpenAI, Claude, Gemini (narrow rules), Copilot, Perplexity, Grok, etc. |
 | `rules/us.conf` | `School` (US by default) | Microsoft 365 mail + sign-in, US colleges (jjc.edu, lanecc.edu, northampton.edu), Duo MFA — must leave from a US IP or Microsoft revokes the session |
+| `rules/aws.conf` | `School` (US by default) | AWS signup/console domains only (trimmed from v2fly `data/aws`; no cloudfront.net/DNS domains) — signup must stay on one fixed US IP |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
 | `rules/douyin.conf` | `China` | Douyin API + video CDN (`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`) — Douyin modifies IP, so these follow the China group |
 
@@ -56,7 +57,7 @@ IP-CIDR, 1.2.3.0/24, no-resolve
   subdomain should move (e.g. `v.qq.com`, `music.163.com`, `gemini.google.com` — never pull
   all of `qq.com` / `google.com` in).
 - A domain suffix may live in **only one** list. First match wins in Surge,
-  and the profile order is: my-direct, reject, reject-h2y, ai, us, china, douyin.
+  and the profile order is: my-direct, reject, reject-h2y, ai, us, aws, china, douyin.
 
 ## Setup
 

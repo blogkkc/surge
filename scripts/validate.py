@@ -29,7 +29,7 @@ import sys
 ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
     pathlib.Path(__file__).resolve().parent.parent
 PROFILE_ORDER = ["my-direct.conf", "reject.conf", "reject-h2y.conf",
-                 "ai.conf", "us.conf",
+                 "ai.conf", "us.conf", "aws.conf",
                  "china.conf", "douyin.conf"]
 REPO_RAW_PREFIX = "https://blogkkc.github.io/surge/"
 RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
