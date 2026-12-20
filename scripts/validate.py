@@ -11,9 +11,10 @@ Checks:
      in a later list is fine -- that is the intentional exception pattern
      (e.g. copilot.microsoft.com in ai.conf, sdkapp.uve.weibo.com in
      reject.conf before weibo.com in china.conf).
-  4. surge.conf references every rules/*.conf exactly once, in profile
-     order, via this repo's GitHub Pages URLs -- so a rename cannot silently
-     break the managed profile.
+  4. surge.conf references every wired rules/*.conf exactly once, in
+     profile order, via this repo's GitHub Pages URLs -- so a rename cannot
+     silently break the managed profile. Sets in OPTIONAL_UNWIRED are
+     format-checked only and must stay out of surge.conf.
   5. surge.conf points geoip-maxmind-url at this repo's
      geoip/Country.mmdb (MY+US+CN) and keeps the GEOIP rules
      MY,DIRECT / US,DIRECT / CN,China in that order before FINAL.
@@ -31,6 +32,10 @@ ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
 PROFILE_ORDER = ["my-direct.conf", "reject.conf", "reject-h2y.conf",
                  "ai.conf", "us.conf", "aws.conf",
                  "china.conf", "douyin.conf"]
+# Optional rule sets kept in the repo but deliberately NOT wired into
+# surge.conf. Their lines are still format/duplicate checked, but they
+# do not count toward the profile rule total.
+OPTIONAL_UNWIRED = ["us-asn.conf"]
 REPO_RAW_PREFIX = "https://blogkkc.github.io/surge/"
 RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
 TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6",
@@ -43,6 +48,7 @@ errors = []
 seen = {}          # (type, value) -> "file:line"
 earlier_suffixes = {}  # suffix -> "file:line", in profile order
 rule_count = 0
+optional_count = 0
 module_count = 0
 
 
@@ -50,11 +56,13 @@ module_count = 0
 rules_dir = ROOT / "rules"
 on_disk = sorted(p.name for p in rules_dir.glob("*.conf"))
 for name in on_disk:
-    if name not in PROFILE_ORDER:
+    if name not in PROFILE_ORDER and name not in OPTIONAL_UNWIRED:
         errors.append(f"rules/{name}: not in PROFILE_ORDER in validate.py; "
-                      "add it there and to surge.conf, in matching order")
+                      "add it there and to surge.conf, in matching order, "
+                      "or list it in OPTIONAL_UNWIRED if deliberately "
+                      "not wired into the profile")
 
-for name in PROFILE_ORDER:
+for name in PROFILE_ORDER + OPTIONAL_UNWIRED:
     path = rules_dir / name
     if not path.exists():
         errors.append(f"rules/{name}: missing")
@@ -78,7 +86,10 @@ for name in PROFILE_ORDER:
         if not re.fullmatch(r"[A-Za-z0-9._\-/:*]+", parts[1]):
             errors.append(f"{where}: suspicious value: {parts[1]}")
             continue
-        rule_count += 1
+        if name in OPTIONAL_UNWIRED:
+            optional_count += 1
+        else:
+            rule_count += 1
         key = (rtype, value)
         duplicate = key in seen
         if duplicate:
@@ -169,4 +180,5 @@ if errors:
     print("\n".join(errors))
     sys.exit(1)
 print(f"OK: {rule_count} rules, {module_count} modules, no duplicates, "
-      "nothing shadowed, surge.conf wiring clean.")
+      f"nothing shadowed, surge.conf wiring clean "
+      f"(+{optional_count} optional unwired rules).")

@@ -3,7 +3,7 @@ Third-party components
 
 The MIT License in this repository covers only the original work by
 blogkkc: the hand-maintained rule sets in rules/ (all except
-rules/reject-h2y.conf), surge.conf, the GeoIP build script
+rules/reject-h2y.conf and rules/us-asn.conf), surge.conf, the GeoIP build script
 and documentation in geoip/, scripts/validate.py, and the docs.
 
 The following components are conversions of third-party work. They are
@@ -28,3 +28,9 @@ attribution, and will be removed on the original author's request.
   by Moshel / h2y, upstream build 2021-03-29:
   https://h2y.github.io/Shadowrocket-ADBlock-Rules/sr_backcn_ad.conf
   https://github.com/h2y/Shadowrocket-ADBlock-Rules
+
+- rules/us-asn.conf
+  Converted from the US subset (302 ASNs) of the Open Residential
+  Carrier ASN Dataset by NanoIP Research, licensed CC BY 4.0:
+  https://github.com/nanoip-org/residential-asn-dataset
+  Optional and not wired into surge.conf.

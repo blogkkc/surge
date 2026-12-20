@@ -24,6 +24,7 @@ re-sync from the Quantumult X repo.
 | `rules/aws.conf` | `School` (US by default) | AWS signup/console domains only (trimmed from v2fly `data/aws`; no cloudfront.net/DNS domains) — signup must stay on one fixed US IP |
 | `rules/china.conf` | `China` | Mainland services geo-blocked or degraded abroad (Bilibili, iQiyi, Youku, Tencent Video, NetEase Cloud Music, Mango TV, CCTV, Weibo, Zhihu, Xiaohongshu...) |
 | `rules/douyin.conf` | `China` | Douyin API + video CDN (`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`) — Douyin modifies IP, so these follow the China group |
+| `rules/us-asn.conf` | — (not wired) | Optional, **not referenced by `surge.conf`**: 302 US residential-carrier ASNs as `IP-ASN` rules, converted from nanoip-org/residential-asn-dataset (CC BY 4.0, third-party — see [`NOTICE`](NOTICE)). `IP-ASN` matches the *destination* IP's ASN, not your exit node, and the source list contains false positives (e.g. AS212238 Datacamp hosting) — wire it in only with a deliberate policy choice |
 
 Telegram, TikTok, Netflix, Disney+ and X are intentionally **not** listed
 anywhere: they fall through to the profile's last rule, `FINAL,DIRECT`.
@@ -104,6 +105,8 @@ python3 scripts/validate.py
 
 Original work in this repo is [MIT](LICENSE). The modules in
 `modules/` are conversions of third-party work (zika / iZikaLi,
-your98k), and `rules/reject-h2y.conf` is a converted third-party
-ad-block list (h2y / Moshel); none of those are covered by the MIT
-License — see [`NOTICE`](NOTICE) for sources and attribution.
+your98k), `rules/reject-h2y.conf` is a converted third-party
+ad-block list (h2y / Moshel), and `rules/us-asn.conf` is converted
+from the nanoip-org residential ASN dataset (CC BY 4.0); none of
+those are covered by the MIT License — see [`NOTICE`](NOTICE) for
+sources and attribution.
