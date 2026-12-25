@@ -41,8 +41,9 @@ Optional Surge modules that can be installed individually via URL (Modules → I
 | `modules/httpdns-guard.sgmodule` | No | Blocks common cloud and app built-in HTTPDNS endpoints so apps cannot bypass Surge DNS routing. Supports arguments `reject_mode`, `block_app_dns`, `block_cloud_ip` (`REJECT` / `REJECT-DROP` / `DIRECT`). | `https://blogkkc.github.io/surge/modules/httpdns-guard.sgmodule` |
 | `modules/douyin-no-ads.sgmodule` | Yes | Blocks Douyin live feed and Pangle ad endpoints via URL Rewrite. | `https://blogkkc.github.io/surge/modules/douyin-no-ads.sgmodule` |
 | `modules/x-no-ads.sgmodule` | Yes | Filters promoted timeline entries on browser/PWA `x.com` via `modules/scripts/x-no-ads.js` (does not affect the native app due to certificate pinning). | `https://blogkkc.github.io/surge/modules/x-no-ads.sgmodule` |
+| `modules/50duh.sgmodule` | Yes | 50度灰 unlock / ad cleanup, converted from a Quantumult X config by 彭于晏; scripts are not copied and still reference the original author's remote JS (see [`NOTICE`](NOTICE)). Disable other similar scripts while using it. | `https://blogkkc.github.io/surge/modules/50duh.sgmodule` |
 
-> **MITM note:** `surge.conf` keeps `[MITM]` off by default. If you enable `douyin-no-ads.sgmodule` or `x-no-ads.sgmodule`, enable MITM and trust the Surge CA in the app.
+> **MITM note:** `surge.conf` keeps `[MITM]` off by default. If you enable `douyin-no-ads.sgmodule`, `x-no-ads.sgmodule` or `50duh.sgmodule`, enable MITM and trust the Surge CA in the app.
 
 ## Rule format
 

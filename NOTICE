@@ -23,6 +23,13 @@ attribution, and will be removed on the original author's request.
   Converted from "HTTPDNSGuard.stoverride" by your98k:
   https://github.com/your98k/Rule-Hub
 
+- modules/50duh.sgmodule
+  Converted from the Quantumult X config "ghs/50duh.conf" by 彭于晏:
+  https://github.com/89996462/Quantumult-X
+  The scripts (50duh.js, 50duhad.js) are not copied; the module
+  references the original author's remote JS. The source states
+  personal learning/exchange use only, no reposting or selling.
+
 - rules/reject-h2y.conf
   Converted from "sr_backcn_ad.conf" (Shadowrocket-ADBlock-Rules)
   by Moshel / h2y, upstream build 2021-03-29:

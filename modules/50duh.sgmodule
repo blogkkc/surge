@@ -1,0 +1,32 @@
+#!name=50度灰
+#!desc=50度灰解锁金币视频、VIP视频，净化广告。由 Quantumult X 配置转换而来，脚本仍引用原作者的远程 JS。必须开启 MITM 并信任证书，关闭其他同类脚本；捕获成功后点击通知即可观看。
+#!author=彭于晏
+#!homepage=https://github.com/89996462/Quantumult-X
+#!category=Video
+#!system=ios
+
+# 原 QX 配置：https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/50duh.conf
+# 脚本作者：彭于晏，配置更新时间：2026-5-30（50duh.js 头部标注 2026-8-9）
+# 使用声明：此脚本仅供学习与交流，请勿转载与贩卖！
+# 转换说明：QX rewrite_local -> Surge [Script]（m3u8 为 http-request，
+# pwa.php 与 api.php/api 为 http-response）；QX filter-local 的 6 条
+# reject -> Surge [URL Rewrite]。脚本未复制，仍引用原作者远程 JS。
+# MITM hostname 为原配置与 50duh.js 头部两份名单的并集（25 个），
+# 因为 m3u8 播放域名（120play.*.cn 等）只写在 JS 头部、不在配置里。
+# 注意：必须开启 Surge 的 MITM 并安装信任证书，使用时关闭其他同类脚本。
+
+[MITM]
+hostname = %APPEND% api1.bmvjxkdfz.cc, api2.bngtckrhq.cc, api3.boygzqzff.cc, *.bmvjxkdfz.cc, *.bngtckrhq.cc, *.boygzqzff.cc, p2.bsiyjzqn.com, *.bsiyjzqn.com, new.pqpgoaya.cn, *.pqpgoaya.cn, tp6.pqpgoaya.cn, tp7.pqpgoaya.cn, b100.vaowujej.com, *.vaowujej.com, 120play.*.cn, tp5.iajckz.cn, h5play.*.com, long.*.cn, *.fipxor.cn, p4.aozngkwm.com, *.aozngkwm.com, api2.fnomellx.cc, *.fnomellx.cc, api2.anpbbxdyo.com, *.anpbbxdyo.com
+
+[Script]
+50duh = type=http-request, pattern=^https:\/\/[^\/]*\..*\.cn\/\w+\/[a-z0-9]{32}\/[a-z0-9]{32}\.m3u8(\?.*)?, requires-body=false, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/50duh.js, timeout=10
+50duhad-pwa = type=http-response, pattern=^https?:\/\/api[0-9]*\.[^\/]+\/pwa\.php\/, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/50duhad.js, timeout=10
+50duhad-api = type=http-response, pattern=^https?:\/\/api[0-9]*\.[^\/]+\/api\.php\/api\/, requires-body=true, max-size=0, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ghs/50duhad.js, timeout=10
+
+[URL Rewrite]
+^https?:\/\/ap\.dc-report\.cc\/ - reject
+^https?:\/\/api-dc-prod-00[26]\.cyou\/ - reject
+^https?:\/\/api-dc2-prod-0[26]\.cyou\/ - reject
+^https?:\/\/[^\/]+\/upload_01\/ads\/ - reject
+^https?:\/\/[^\/]+\/hc237\/uploads\/default\/other\/ - reject
+^https?:\/\/b100\.vaowujej\.com\/ - reject
