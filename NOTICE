@@ -3,7 +3,7 @@ Third-party components
 
 The MIT License in this repository covers only the original work by
 blogkkc: the hand-maintained rule sets in rules/ (all except
-rules/reject-h2y.conf and rules/us-asn.conf), surge.conf, the GeoIP build script
+rules/reject-h2y.conf, rules/us-asn.conf and rules/doh-block.conf), surge.conf, the GeoIP build script
 and documentation in geoip/, scripts/validate.py, and the docs.
 
 The following components are conversions of third-party work. They are
@@ -34,3 +34,11 @@ attribution, and will be removed on the original author's request.
   Carrier ASN Dataset by NanoIP Research, licensed CC BY 4.0:
   https://github.com/nanoip-org/residential-asn-dataset
   Optional and not wired into surge.conf.
+
+- rules/doh-block.conf
+  Converted from the public DoH server list in blogkkc/doh-list,
+  a fork of MohamedElashri/doh-list, licensed MIT:
+  https://github.com/blogkkc/doh-list
+  https://github.com/MohamedElashri/doh-list
+  Owner's own DoH providers excluded. Optional and not wired
+  into surge.conf.

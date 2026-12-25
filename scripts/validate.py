@@ -35,7 +35,7 @@ PROFILE_ORDER = ["my-direct.conf", "reject.conf", "reject-h2y.conf",
 # Optional rule sets kept in the repo but deliberately NOT wired into
 # surge.conf. Their lines are still format/duplicate checked, but they
 # do not count toward the profile rule total.
-OPTIONAL_UNWIRED = ["us-asn.conf"]
+OPTIONAL_UNWIRED = ["us-asn.conf", "doh-block.conf"]
 REPO_RAW_PREFIX = "https://blogkkc.github.io/surge/"
 RAW_PREFIX = REPO_RAW_PREFIX + "rules/"
 TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6",
