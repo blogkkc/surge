@@ -5,6 +5,12 @@ Every domain in the hand-maintained sets was added on purpose. The one
 exception is `rules/reject-h2y.conf`, an imported third-party ad-block
 list kept in its own file (see below and [`NOTICE`](NOTICE)).
 
+16,442 wired rules across 8 rule sets (my-direct 38, reject 38,
+reject-h2y 16,227, ai 29, us 24, aws 16, china 67, douyin 3), plus
+2 optional unwired sets (us-asn 302, doh-block 210) and 4 optional
+modules. Import: `https://blogkkc.github.io/surge/surge.conf`
+(GitHub Pages, managed, 24h auto-update).
+
 **This repo is the source of truth.** The lists were originally converted
 from [`quantumult-x`](https://github.com/devkkchan/quantumult-x) (same lists,
 same order, same narrow-vs-suffix choices; `HOST-SUFFIX` → `DOMAIN-SUFFIX`,
@@ -64,8 +70,9 @@ IP-CIDR, 1.2.3.0/24, no-resolve
 
 ## Setup
 
-1. This repo is public; `surge.conf` already points at the raw URLs of
-   the rule sets in `rules/`.
+1. This repo is public and published via GitHub Pages; `surge.conf`
+   already points at the Pages URLs of the rule sets in `rules/`
+   (`https://blogkkc.github.io/surge/rules/…`; raw GitHub URLs also work).
 2. Add your proxy nodes: either paste node lines into `[Proxy]`, import
    share links in the app, or switch the `Nodes` group to your provider's
    Surge-format URL via `policy-path` (see the comments in `surge.conf`).
@@ -107,7 +114,7 @@ python3 scripts/validate.py
 
 Original work in this repo is [MIT](LICENSE). The modules in
 `modules/` are conversions of third-party work (zika / iZikaLi,
-your98k), `rules/reject-h2y.conf` is a converted third-party
+your98k, 彭于晏), `rules/reject-h2y.conf` is a converted third-party
 ad-block list (h2y / Moshel),  `rules/us-asn.conf` is converted
 from the nanoip-org residential ASN dataset (CC BY 4.0), and
 `rules/doh-block.conf` is converted from MohamedElashri/doh-list
